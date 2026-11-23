@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "silent-architect/thermo-demographic-ledger",
+  "source_platform": "git_repository",
+  "detected_at": "2026-11-11T16:07:00Z",
+  "calibration_tier": "TIER_1_REFERENCE",
+  "ore_score": 0.874,
+  "metrics": {
+    "stars": 0,
+    "forks": 0,
+    "total_chars": 384500,
+    "sri_score": 3.42,
+    "isomorphism_score": 0.85,
+    "lifespan_months": 26.5,
+    "forward_ref_ratio": 0.91
+  },
+  "declared_ontologies": [
+    {
+      "term": "Cognitive-Impedance-Mismatch",
+      "definition_snippet": "We define Cognitive-Impedance-Mismatch as the structural friction between institutional processing bandwidth and external regulatory entropy.",
+      "downstream_invocations": 14
+    }
+  ],
+  "domain_intersection": [
+    "Macroeconomics / Demographics",
+    "Non-Equilibrium Thermodynamics"
+  ],
+  "structural_diagrams_found": [
+    "mermaid",
+    "latex"
+  ],
+  "structural_hypothesis": "Formulates demographic contraction as thermodynamic entropy dissipation and communication impedance mismatch within a closed institutional network."
+}

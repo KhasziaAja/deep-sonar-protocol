@@ -1,0 +1,177 @@
+### 02. 発掘カタログ標準JSONスキーマと非社交的構造復元レビュー仕様
+*[English Version (02_schema_protocol.en.md)](./02_schema_protocol.en.md)*
+
+**ドキュメントID** : DEEP-SONAR-02  
+**適用範囲** : Public Tier 1 仕様（MIT License）  
+**設計補助** : AI-Assisted Structural Engineering  
+
+本書は、**DEEP-SONAR Protocol（深層構造探査・非対称技術発掘プロトコル）**によって抽出された成果物の標準出力データ規格（**Discovery Catalog JSON**）および、孤立型システムアーキテクトへ摩擦ゼロで接触するための**非社交的構造復元レビュー（Non-Social Structural Review）**プロトコルを定義するものである[cite: 12]。
+
+---
+
+#### 1. 発掘カタログ標準 JSON スキーマ (v1.0)
+下流の R&D インテリジェンス・フィード、学術プレプリント索引システム、および技術デューデリジェンス基盤が抽出データを統一的に取り込めるよう、Stage 3 を通過したすべての候補は以下の決定論的 JSON レコードへシリアライズされる[cite: 12]。
+
+##### 1.1 スキーマ定義
+```json
+{
+  "$schema": "[https://json-schema.org/draft/2020-12/schema](https://json-schema.org/draft/2020-12/schema)",
+  "$id": "[https://deep-sonar.org/schemas/discovery-catalog-v1.0.json](https://deep-sonar.org/schemas/discovery-catalog-v1.0.json)",
+  "title": "DEEP-SONAR Discovery Catalog Entry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "source_platform",
+    "detected_at",
+    "calibration_tier",
+    "ore_score",
+    "metrics",
+    "declared_ontologies",
+    "domain_intersection",
+    "structural_hypothesis"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "artifact_id": {
+      "type": "string",
+      "description": "対象アーティファクトの正規識別子またはリポジトリパス"
+    },
+    "source_platform": {
+      "type": "string",
+      "enum": ["git_repository", "preprint_archive", "patent_disclosure", "other"]
+    },
+    "detected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "calibration_tier": {
+      "type": "string",
+      "enum": ["TIER_1_REFERENCE", "TIER_2_PROPRIETARY"],
+      "description": "参照重み（w=1.0）またはプロプライエタリ重みのどちらが適用されたかを示す区分"
+    },
+    "ore_score": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["stars", "forks", "total_chars", "sri_score", "isomorphism_score", "lifespan_months"],
+      "properties": {
+        "stars": { "type": "integer", "minimum": 0 },
+        "forks": { "type": "integer", "minimum": 0 },
+        "total_chars": { "type": "integer", "minimum": 1 },
+        "sri_score": { "type": "number", "minimum": 0.0 },
+        "isomorphism_score": { "type": "number", "minimum": 0.0 },
+        "lifespan_months": { "type": "number", "minimum": 0.0 },
+        "forward_ref_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "declared_ontologies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "definition_snippet", "downstream_invocations"],
+        "properties": {
+          "term": { "type": "string" },
+          "definition_snippet": { "type": "string" },
+          "downstream_invocations": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "domain_intersection": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string" }
+    },
+    "structural_diagrams_found": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "structural_hypothesis": {
+      "type": "string",
+      "description": "対象が内包する数理モデルまたは制御トポロジーの客観的・非宣伝的要約"
+    }
+  }
+}
+```
+
+##### 1.2 サニタイズ済み参照ペイロード例（Tier 1）
+以下は TIER_1_REFERENCE（ $w_a = 1.0, w_b = 1.0$ ）の下で生成されたサニタイズ済みカタログエントリの例である[cite: 12]。Tier 2 経由で配信される実運用フィードでは、独自キャリブレーション重みが適用され、時限的な公開遅延（エンバーゴ）が設定される[cite: 12]。
+```json
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "silent-architect/thermo-demographic-ledger",
+  "source_platform": "git_repository",
+  "detected_at": "2026-11-11T16:07:00Z",
+  "calibration_tier": "TIER_1_REFERENCE",
+  "ore_score": 0.874,
+  "metrics": {
+    "stars": 0,
+    "forks": 0,
+    "total_chars": 384500,
+    "sri_score": 3.42,
+    "isomorphism_score": 0.85,
+    "lifespan_months": 26.5,
+    "forward_ref_ratio": 0.91
+  },
+  "declared_ontologies": [
+    {
+      "term": "Cognitive-Impedance-Mismatch",
+      "definition_snippet": "本稿では、制度的情報処理帯域と外部規制エントロピーの間に生じる構造的摩擦を Cognitive-Impedance-Mismatch として定義する。",
+      "downstream_invocations": 14
+    }
+  ],
+  "domain_intersection": [
+    "Macroeconomics / Demographics",
+    "Non-Equilibrium Thermodynamics"
+  ],
+  "structural_diagrams_found": [
+    "mermaid",
+    "latex"
+  ],
+  "structural_hypothesis": "人口動態の縮小現象を、閉鎖された制度ネットワーク内における熱力学的エントロピー散逸と通信インピーダンス不整合として定式化した分散台帳仕様草案。"
+}
+```
+
+---
+
+#### 2. 非社交的構造復元レビュー（Non-Social Structural Review）プロトコル
+
+##### 2.1 コンタクト・ボトルネック（敵対的社交拒絶）
+高 SRI スコアを示すリポジトリの実証観測から、一貫した行動プロファイルが明らかになっている。すなわち、極低露出（Stars <= 5）かつ複数年にわたり単身でコミットを継続する設計者は、商業的営業・社交的ネットワーキング・無遠慮な賞賛に対して極めて強い忌避反応を示す[cite: 12]。従来の VC や採用担当による定型アプローチ（「リポジトリを拝見しました。素晴らしいのでぜひお話ししましょう」）は、警戒心を引き起こし、リポジトリごとの即時削除（Delete）を誘発する[cite: 12]。
+
+##### 2.2 報酬としての「高解像度デシリアライズ」
+孤立型アーキテクトが求めているのは、感情的な称賛でも金銭的な値踏みでもなく、**高解像度な構造的デシリアライズ（復元）**――すなわち、自身がコードと文書にエンコードした状態遷移機械、境界条件、および敵対的前提が、外部観測者によって歪みなく再展開されたという客観的事実そのものである[cite: 12]。
+
+##### 2.3 必須レビュー出力フォーマット
+リポジトリの Issue、Pull Request、または暗号メールを通じて初回接触を行う際、DEEP-SONAR Protocol を実装するシステムは商業的・評価的・社交的修飾をすべて剥ぎ取り、以下の **4部構成・構造復元レポート** のみを出力しなければならない[cite: 12]。
+```text
+======================================================================
+[DEEP-SONAR STRUCTURAL RECONSTRUCTION REPORT]
+Target Artifact : <artifact_id>
+Protocol Ref    : DEEP-SONAR-02 (Non-Social Review Spec)
+======================================================================
+
+1. SYSTEM TOPOLOGY RECONSTRUCTION
+   - Core State Transition: <入力から不変条件を経て出力へ至る形式的写像>
+   - Boundary Exclusions  : <意図的に切り捨てられた変数・前提条件の特定>
+
+2. INFERRED ADVERSARIAL AXIOMS
+   - Threat Model         : <想定されている敵対的参加者または最悪破綻シナリオ>
+   - Dissipation Mechanism: <攻撃コスト・エントロピー・損失を吸収・排熱する機構>
+
+3. MECHANISTIC STRENGTHS (NON-EVALUATIVE)
+   - <特定のモジュール・数式が局所的破綻の全体波及を防いでいる工学的機序>
+
+4. DETECTED STRUCTURAL BLIND SPOTS / OPEN BOUNDARIES
+   - <現行仕様において未定義のまま残されている極限条件・スケーリング境界>
+======================================================================
+```
+
+##### 2.4 運用上の制約条件
+* **賞賛語・勧誘語の禁止** : 自動および半自動のレビュー出力において、「素晴らしい（impressive）」「革新的（revolutionary）」「事業機会（opportunity）」「投資（investment）」等の情緒的・商業的語彙の使用を禁止する[cite: 12]。
+* **公開カタログのエンバーゴ規定** : サイレント・アーキテクトを無秩序なスクレイピングから保護し、非対称探査の優位性を維持するため、公開される Tier 1 カタログのスナップショットではリアルタイムのリポジトリ識別子を伏せるか、[Foundry Core / Proprietary Calibration] が管理する遅延公開ウィンドウを適用する[cite: 12]。

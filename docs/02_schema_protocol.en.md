@@ -1,0 +1,177 @@
+### 02. Standardized Discovery Catalog Schema & Non-Social Review Protocol
+*[日本語版 (02_schema_protocol.ja.md)](./02_schema_protocol.ja.md)*
+
+**Document ID** : DEEP-SONAR-02  
+**Scope** : Public Tier 1 Specification (MIT License)  
+**Engineering Note** : AI-Assisted Structural Engineering  
+
+This document defines the standardized output data schema (**Discovery Catalog JSON**) for artifacts extracted by the **DEEP-SONAR Protocol**, along with the **Non-Social Structural Review** protocol designed for zero-friction engagement with isolated systems architects[cite: 8].
+
+---
+
+#### 1. Discovery Catalog JSON Schema (v1.0)
+To allow downstream R&D intelligence feeds, academic preprint indexers, and venture due-diligence pipelines to ingest extracted artifacts uniformly, every candidate passing Stage 3 is serialized into a deterministic JSON record[cite: 8].
+
+##### 1.1 Schema Specification
+```json
+{
+  "$schema": "[https://json-schema.org/draft/2020-12/schema](https://json-schema.org/draft/2020-12/schema)",
+  "$id": "[https://deep-sonar.org/schemas/discovery-catalog-v1.0.json](https://deep-sonar.org/schemas/discovery-catalog-v1.0.json)",
+  "title": "DEEP-SONAR Discovery Catalog Entry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "source_platform",
+    "detected_at",
+    "calibration_tier",
+    "ore_score",
+    "metrics",
+    "declared_ontologies",
+    "domain_intersection",
+    "structural_hypothesis"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "artifact_id": {
+      "type": "string",
+      "description": "Canonical identifier or repository path of the target artifact."
+    },
+    "source_platform": {
+      "type": "string",
+      "enum": ["git_repository", "preprint_archive", "patent_disclosure", "other"]
+    },
+    "detected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "calibration_tier": {
+      "type": "string",
+      "enum": ["TIER_1_REFERENCE", "TIER_2_PROPRIETARY"],
+      "description": "Indicates whether reference weights (w=1.0) or proprietary calibration weights were applied."
+    },
+    "ore_score": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["stars", "forks", "total_chars", "sri_score", "isomorphism_score", "lifespan_months"],
+      "properties": {
+        "stars": { "type": "integer", "minimum": 0 },
+        "forks": { "type": "integer", "minimum": 0 },
+        "total_chars": { "type": "integer", "minimum": 1 },
+        "sri_score": { "type": "number", "minimum": 0.0 },
+        "isomorphism_score": { "type": "number", "minimum": 0.0 },
+        "lifespan_months": { "type": "number", "minimum": 0.0 },
+        "forward_ref_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "declared_ontologies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "definition_snippet", "downstream_invocations"],
+        "properties": {
+          "term": { "type": "string" },
+          "definition_snippet": { "type": "string" },
+          "downstream_invocations": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "domain_intersection": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string" }
+    },
+    "structural_diagrams_found": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "structural_hypothesis": {
+      "type": "string",
+      "description": "Objective, non-promotional synthesis of the artifact's underlying mathematical or control topology."
+    }
+  }
+}
+```
+
+##### 1.2 Sanitized Reference Payload Example (Tier 1)
+The following example demonstrates a sanitized catalog entry generated under `TIER_1_REFERENCE` ($w_a = 1.0, w_b = 1.0$)[cite: 8]. Production feeds distributed via Tier 2 utilize proprietary calibration weights and apply temporal embargo windows[cite: 8].
+```json
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "silent-architect/thermo-demographic-ledger",
+  "source_platform": "git_repository",
+  "detected_at": "2026-11-11T16:07:00Z",
+  "calibration_tier": "TIER_1_REFERENCE",
+  "ore_score": 0.874,
+  "metrics": {
+    "stars": 0,
+    "forks": 0,
+    "total_chars": 384500,
+    "sri_score": 3.42,
+    "isomorphism_score": 0.85,
+    "lifespan_months": 26.5,
+    "forward_ref_ratio": 0.91
+  },
+  "declared_ontologies": [
+    {
+      "term": "Cognitive-Impedance-Mismatch",
+      "definition_snippet": "We define Cognitive-Impedance-Mismatch as the structural friction between institutional processing bandwidth and external regulatory entropy.",
+      "downstream_invocations": 14
+    }
+  ],
+  "domain_intersection": [
+    "Macroeconomics / Demographics",
+    "Non-Equilibrium Thermodynamics"
+  ],
+  "structural_diagrams_found": [
+    "mermaid",
+    "latex"
+  ],
+  "structural_hypothesis": "Formulates demographic contraction as thermodynamic entropy dissipation and communication impedance mismatch within a closed institutional network."
+}
+```
+
+---
+
+#### 2. Non-Social Structural Review Protocol
+
+##### 2.1 The Contact Bottleneck (Adversarial Social Rejection)
+Empirical observation of high-SRI repositories reveals a consistent behavioral profile: authors operating at low visibility (`Stars <= 5`) with multi-year commit spans frequently exhibit strong aversion to commercial outreach, social networking, and unsolicited praise[cite: 8]. Conventional venture or recruiting outreach ("We loved your repo, let's hop on a call") triggers defensive deletion of the repository[cite: 8].
+
+##### 2.2 Deserialization as Validation
+Isolated architects do not seek emotional validation or financial valuation; they seek **high-resolution structural deserialization**—objective confirmation that an external observer has accurately reconstructed the formal state machine, boundary constraints, and adversarial assumptions encoded in their work[cite: 8].
+
+##### 2.3 Mandatory Review Output Specification
+When initiating contact (via repository Issue, Pull Request, or cryptographic mail), systems implementing the DEEP-SONAR Protocol must strip all commercial, evaluative, or social framing and emit strictly a **4-Part Structural Reconstruction Report**[cite: 8]:
+```text
+======================================================================
+[DEEP-SONAR STRUCTURAL RECONSTRUCTION REPORT]
+Target Artifact : <artifact_id>
+Protocol Ref    : DEEP-SONAR-02 (Non-Social Review Spec)
+======================================================================
+
+1. SYSTEM TOPOLOGY RECONSTRUCTION
+   - Core State Transition: <Formal - Inputs mapping of> Invariants -> Outputs>
+   - Boundary Exclusions  : <Explicitly assumptions discarded or variables>
+
+2. INFERRED ADVERSARIAL AXIOMS
+   - Threat Model         : <Identified actor adversarial loss or scenario worst-case>
+   - Dissipation Mechanism: <How absorbed attack by cost, entropy, is loss or system the>
+
+3. MECHANISTIC STRENGTHS (NON-EVALUATIVE)
+   - <Specific cascading equation failure from globally local module or preventing>
+
+4. DETECTED STRUCTURAL BLIND SPOTS / OPEN BOUNDARIES
+   - <Edge boundary case, condition, current in left limit or scaling specification unaddressed>
+======================================================================
+```
+
+##### 2.4 Operational Constraints
+* **Zero Praise / Zero Solicitation** : Words such as *impressive*, *revolutionary*, *opportunity*, or *investment* are prohibited in automated or semi-automated review outputs[cite: 8].
+* **Public Catalog Embargo** : To protect silent architects from premature scraping and preserve asymmetric discovery value, public Tier 1 catalog snapshots omit real-time repository identifiers or enforce a delayed publication window governed by `[Foundry Core / Proprietary Calibration]`[cite: 8].

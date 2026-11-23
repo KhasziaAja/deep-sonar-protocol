@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or reference the DEEP-SONAR Protocol specification in your research, R&D intelligence pipeline, or software, please cite it using the metadata below."
+type: software
+title: "DEEP-SONAR Protocol: Asymmetric Structural Discovery Specification"
+abstract: "An asymmetric technical discovery protocol designed to identify overlooked foundational architectures and isolated systems engineers by discarding popularity metrics and evaluating structural rigor and cross-domain structural isomorphism."
+authors:
+  - alias: "KhasziaAja"
+version: 1.0.0
+date-released: 2026-11-23
+license: MIT
+keywords:
+  - asymmetric-discovery
+  - structural-rigor
+  - structural-isomorphism
+  - static-analysis
+  - topology-audit
+  - anti-ai-slop
+  - r-and-d-intelligence
