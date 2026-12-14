@@ -137,6 +137,8 @@ The following example demonstrates a sanitized catalog entry generated under `TI
 }
 ```
 
+> **Example values are not reproducible as recorded:** `ore_score: 0.874` cannot be recomputed from the fields above. Under the Ore Score formula in [01_pipeline_math.en.md](./01_pipeline_math.en.md) Section 4.3, $3.42 \times 0.85 \times \ln(1 + 26.5) \approx 9.634$, so $0.874$ would imply $P_{\text{dup}} \approx 0.909$ assuming $G_{\text{topo}} = 1$; neither $G_{\text{topo}}$ nor $P_{\text{dup}}$ is a field in this schema, and `sri_score: 3.42` also exceeds the token-fraction scale defined in Section 4.1 of that document. Treat this payload (and the identical values in `examples/sample_catalog_entry.json`) as a shape illustration only, not as a verified score computation, until the schema records the missing inputs and the SRI scale is decided.
+
 ---
 
 #### 2. Non-Social Structural Review Protocol
