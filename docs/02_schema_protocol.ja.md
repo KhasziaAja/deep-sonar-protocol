@@ -137,6 +137,8 @@
 }
 ```
 
+> **例示値は記録された形では再現できない:** `ore_score: 0.874` は上記フィールドからは再計算できない。[01_pipeline_math.ja.md](./01_pipeline_math.ja.md) 第4.3節の Ore Score 式では $3.42 \times 0.85 \times \ln(1 + 26.5) \approx 9.634$ となるため、$G_{\text{topo}} = 1$ と仮定すれば $0.874$ は $P_{\text{dup}} \approx 0.909$ を含意する。$G_{\text{topo}}$ も $P_{\text{dup}}$ も本スキーマのフィールドではなく、`sri_score: 3.42` も同文書第4.1節で定義されるトークン比率の尺度を超えている。スキーマに不足入力が記録され、SRI の尺度が決定されるまでは、このペイロード（および `examples/sample_catalog_entry.json` の同一値）は形状の例示としてのみ扱い、検証済みのスコア計算として扱ってはならない。
+
 ---
 
 #### 2. 非社交的構造復元レビュー（Non-Social Structural Review）プロトコル
