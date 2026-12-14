@@ -5,12 +5,12 @@
 **Scope** : Public Tier 1 Specification (MIT License)  
 **Engineering Note** : AI-Assisted Structural Engineering  
 
-This document defines the standardized output data schema (**Discovery Catalog JSON**) for artifacts extracted by the **DEEP-SONAR Protocol**, along with the **Non-Social Structural Review** protocol designed for zero-friction engagement with isolated systems architects[cite: 8].
+This document defines the standardized output data schema (**Discovery Catalog JSON**) [Defined] for candidate artifacts surfaced by the **DEEP-SONAR Protocol**, along with the **Non-Social Structural Review** protocol intended to reduce friction when engaging isolated systems architects[cite: 8] [Hypothesis]. Whether the review format actually avoids defensive reactions is unvalidated [Needs empirical validation] (see [../ISSUES.en.md](../ISSUES.en.md) Issue #12).
 
 ---
 
 #### 1. Discovery Catalog JSON Schema (v1.0)
-To allow downstream R&D intelligence feeds, academic preprint indexers, and venture due-diligence pipelines to ingest extracted artifacts uniformly, every candidate passing Stage 3 is serialized into a deterministic JSON record[cite: 8].
+To allow downstream R&D intelligence feeds, academic preprint indexers, and venture due-diligence pipelines to ingest extracted artifacts uniformly, every candidate passing Stage 3 is serialized into a structured JSON record[cite: 8]. The record format is [Defined], but the score it carries is not yet reproducible from the recorded fields (see the reproducibility note in [01_pipeline_math.en.md](./01_pipeline_math.en.md) Section 4.3), so "deterministic" should not be read as applying to the score [Not implemented].
 
 ##### 1.1 Schema Specification
 ```json

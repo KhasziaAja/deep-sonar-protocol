@@ -5,12 +5,12 @@
 **Scope** : Public Tier 1 Specification (MIT License)  
 **Engineering Note** : AI-Assisted Structural Engineering  
 
-This document defines the sequential filtering architecture, deterministic exclusion rules, syntactic topology audits, and reference scoring equations of the **DEEP-SONAR Protocol**[cite: 11].
+This document defines the sequential filtering architecture, rule-based exclusion criteria, syntactic topology audits, and reference scoring equations of the **DEEP-SONAR Protocol**[cite: 11]. Status note: several criteria do not yet have published thresholds or a specified judge (Sections 2.3–2.4), the Stage 2 gate threshold $\theta_{\text{ref}}$ has no published value (Section 3.3), and the Stage 3 isomorphism term Iso/$\Phi_b$ has no computable public definition (Section 4.2), so the pipeline as written is not fully deterministic or computable [Not implemented], and its discovery effectiveness has not been empirically validated [Needs empirical validation]. See [../ISSUES.en.md](../ISSUES.en.md) Issues #04, #06, #07, and #08.
 
 ---
 
 #### 1. Pipeline Funnel & Computational Architecture
-To evaluate hundreds of millions of public repositories and preprint archives without prohibitive compute overhead, DEEP-SONAR processes candidates through three sequential stages of increasing analytical depth[cite: 11].
+With the aim of evaluating hundreds of millions of public repositories and preprint archives without prohibitive compute overhead, DEEP-SONAR is specified to process candidates through three sequential stages of increasing analytical depth[cite: 11] [Hypothesis]. The corpus size and pass/extraction rates below are design targets, not measured results [Needs empirical validation].
 
 ```text
 [Raw Corpus: Public Git Repositories / Preprint Archives] (~10^8 artifacts)
@@ -70,7 +70,7 @@ Under the default physical-engineering profile, documents asserting non-physical
 ---
 
 #### 3. Stage 2: Syntactic & Topology Audit
-Stage 2 verifies whether a document encodes formal state transitions and mathematical boundaries rather than unstructured prose[cite: 11].
+Stage 2 is intended to check whether a document encodes formal state transitions and mathematical boundaries rather than unstructured prose[cite: 11] [Hypothesis]. Its accuracy at doing so is unvalidated [Needs empirical validation].
 
 ##### 3.1 Structural Diagram & Formal Math Density ($S_{\text{graph}}$)
 Let $N_{\text{diagram}}$ be the count of formal diagram blocks (`mermaid`, `plantuml`, `dot`), $N_{\text{math}}$ be the count of inline or display $\LaTeX$ blocks (`$...$`, `$$...$$`), and $N_{\text{chars}}$ be the total character count[cite: 11]:
@@ -82,31 +82,31 @@ The parser detects formal boundary declarations that bind abstract terms to dete
 * Japanese patterns: `/(本稿|本書|本仕様)において[「『]?(.+?)[」』]?を(.+?)と(定義する|規定する)/`[cite: 11]
 
 ##### 3.3 Forward-Referential Integrity Audit (Anti-AI Slop Gate)
-Large Language Models frequently generate synthetic whitepapers ("AI Slop") containing decorative $\LaTeX$ equations and buzzword definitions that are never subsequently utilized[cite: 11]. To neutralize this failure mode, Stage 2 constructs a **Term Dependency Graph**[cite: 11]:
+Large Language Models frequently generate synthetic whitepapers ("AI Slop") containing decorative $\LaTeX$ equations and buzzword definitions that are never subsequently utilized[cite: 11]. To flag this failure mode, Stage 2 constructs a **Term Dependency Graph**[cite: 11]. Whether the resulting gate actually separates such material from genuine specifications, and at what error rates, still needs a labeled benchmark [Needs empirical validation]; cross-file resolution is open ([../ISSUES.en.md](../ISSUES.en.md) Issue #04) and coherence-drift detection is not yet defined (Issue #06):
 1. Extract all custom tokens $\tau \in \mathcal{T}_{\text{decl}}$ declared in Section 3.2[cite: 11].
 2. Measure the downstream invocation frequency $f_{\text{arg}}(\tau)$ where $\tau$ appears as an active variable, state transition condition, or function argument in subsequent sections[cite: 11].
 3. Compute the Forward-Referential Integrity gate $G_{\text{topo}}(i) \in \{0, 1\}$[cite: 11]:
 $$G_{\text{topo}}(i) = \mathbb{I}\left( S_{\text{graph}}(i) > 0 \;\land\; \frac{1}{|\mathcal{T}_{\text{decl}}|} \sum_{\tau \in \mathcal{T}_{\text{decl}}} \mathbb{I}(f_{\text{arg}}(\tau) \ge 2) \ge \theta_{\text{ref}} \right)$$
 
-*(Note: In Tier 1 public implementations, $\theta_{\text{ref}}$ is set to a static baseline; adaptive threshold calibration resides in Tier 2.)*[cite: 11]
+*(Note: In Tier 1 public implementations, $\theta_{\text{ref}}$ is described as a static baseline, but no value is published, so $G_{\text{topo}}$ cannot yet be reproduced from the public specification [Not implemented]; adaptive threshold calibration resides in Tier 2. The zero-declared-terms case ($|\mathcal{T}_{\text{decl}}| = 0$) also needs an explicit rule.)*[cite: 11]
 
 ---
 
 #### 4. Stage 3: Semantic & Rigor Scoring
 
 ##### 4.1 Skeptical Rigor Index ($\text{SRI}$)
-Genuine systems architectures dedicate substantial specification surface to failure modes, adversarial actors, thermodynamic dissipation, and resource exhaustion[cite: 11]. Let $N$ be total document tokens, $A$ be the **Adversarial & Constraint Lexicon** (e.g., `adversarial`, `byzantine`, `bottleneck`, `dissipation`, `invariant`, `fail-safe`, `zero-trust`), and $E$ be the **Normative / Emotional Noise Lexicon** (e.g., `empathy`, `harmony`, `empower`, `mindfulness`)[cite: 11]:
+The motivating hypothesis is that genuine systems architectures dedicate substantial specification surface to failure modes, adversarial actors, thermodynamic dissipation, and resource exhaustion[cite: 11] [Hypothesis]. As defined below, SRI is a lexicon keyword-density proxy [Defined]; it does not by itself distinguish substantive constraint design from keyword stuffing (including LLM-generated text dense in the same vocabulary), and no precision/recall evaluation against human labels or popularity baselines is published yet [Needs empirical validation]. Lexicon standardization is open ([../ISSUES.en.md](../ISSUES.en.md) Issue #07). Let $N$ be total document tokens, $A$ be the **Adversarial & Constraint Lexicon** (e.g., `adversarial`, `byzantine`, `bottleneck`, `dissipation`, `invariant`, `fail-safe`, `zero-trust`), and $E$ be the **Normative / Emotional Noise Lexicon** (e.g., `empathy`, `harmony`, `empower`, `mindfulness`)[cite: 11]:
 $$\text{SRI}(i) = \frac{\sum_{a \in A} w_a \cdot \text{Count}(a, i)}{N} \cdot \exp\left( -\gamma \cdot \frac{\sum_{e \in E} w_e \cdot \text{Count}(e, i)}{N} \right)$$
 
 > **Scale note (unresolved):** As written, $\text{SRI}(i)$ is a token fraction: if the terms in $A$ are counted as distinct token occurrences, then $\sum_{a \in A} \text{Count}(a, i) \le N$ and, since the exponential factor is at most $1$, $\text{SRI}(i) \le 1$ under the Tier 1 reference weights. A value such as `sri_score: 3.42` in the catalog example (see [02_schema_protocol.en.md](./02_schema_protocol.en.md) Section 1.2) therefore does not match this definition unless a different scale (for example, occurrences per 100 tokens, i.e. an explicit $\times 100$ factor) is intended. That scale decision is **not** made here; until it is, example `sri_score` values above $1$ must not be read as outputs of the formula above.
 
 ##### 4.2 Cross-Domain Structural Isomorphism ($\text{Iso}$)
-Breakthrough architectures frequently map invariant mathematical topologies from one domain onto an unrelated problem space (e.g., applying non-equilibrium thermodynamics to demographic economics, or percolation theory to network credit)[cite: 11]. Let $B$ represent the set of orthogonal domain-mapping clusters detected across document sections[cite: 11]:
+The motivating hypothesis is that breakthrough architectures frequently map invariant mathematical topologies from one domain onto an unrelated problem space (e.g., applying non-equilibrium thermodynamics to demographic economics, or percolation theory to network credit)[cite: 11] [Hypothesis]. Let $B$ represent the set of orthogonal domain-mapping clusters detected across document sections[cite: 11]. Neither the construction of $B$ nor a computation for $\Phi_b(i)$ below is defined in the public specification, so Iso is not yet computable [Not implemented]; formalizing it is [../ISSUES.en.md](../ISSUES.en.md) Issue #08:
 $$\text{Iso}(i) = \sum_{b \in B} w_b \cdot \Phi_b(i)$$
-where $\Phi_b(i)$ measures topological alignment between distinct domain ontologies within repository $i$[cite: 11].
+where $\Phi_b(i)$ is intended to measure topological alignment between distinct domain ontologies within repository $i$[cite: 11] [Hypothesis] [Not implemented]. Until $\Phi_b$ and $B$ are operationally defined, any numeric Iso value is an assertion, not an output of this specification.
 
 ##### 4.3 Ore Score Aggregation & Public Boundary
-Combining all stages, the composite **Ore Score** $S_i$ is defined as[cite: 11]:
+Combining all stages, the composite **Ore Score** $S_i$ is defined as a formula [Defined] as follows[cite: 11]. As a computable, reproducible score it remains [Not implemented] until Iso/$\Phi_b$, $P_{\text{dup}}$, and $G_{\text{topo}}$ (including the $\theta_{\text{ref}}$ value) all have public operational definitions, and its ranking validity remains [Needs empirical validation]:
 $$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\left(1 + M_{\text{span}}(i)\right) \cdot (1 - P_{\text{dup}}(i))$$
 
 * $M_{\text{span}}(i)$ : Active development lifespan in months ($T_{\text{last}} - T_{\text{first}}$), rewarding sustained solitary iteration[cite: 11].
