@@ -98,6 +98,8 @@ $$G_{\text{topo}}(i) = \mathbb{I}\left( S_{\text{graph}}(i) > 0 \;\land\; \frac{
 Genuine systems architectures dedicate substantial specification surface to failure modes, adversarial actors, thermodynamic dissipation, and resource exhaustion[cite: 11]. Let $N$ be total document tokens, $A$ be the **Adversarial & Constraint Lexicon** (e.g., `adversarial`, `byzantine`, `bottleneck`, `dissipation`, `invariant`, `fail-safe`, `zero-trust`), and $E$ be the **Normative / Emotional Noise Lexicon** (e.g., `empathy`, `harmony`, `empower`, `mindfulness`)[cite: 11]:
 $$\text{SRI}(i) = \frac{\sum_{a \in A} w_a \cdot \text{Count}(a, i)}{N} \cdot \exp\left( -\gamma \cdot \frac{\sum_{e \in E} w_e \cdot \text{Count}(e, i)}{N} \right)$$
 
+> **Scale note (unresolved):** As written, $\text{SRI}(i)$ is a token fraction: if the terms in $A$ are counted as distinct token occurrences, then $\sum_{a \in A} \text{Count}(a, i) \le N$ and, since the exponential factor is at most $1$, $\text{SRI}(i) \le 1$ under the Tier 1 reference weights. A value such as `sri_score: 3.42` in the catalog example (see [02_schema_protocol.en.md](./02_schema_protocol.en.md) Section 1.2) therefore does not match this definition unless a different scale (for example, occurrences per 100 tokens, i.e. an explicit $\times 100$ factor) is intended. That scale decision is **not** made here; until it is, example `sri_score` values above $1$ must not be read as outputs of the formula above.
+
 ##### 4.2 Cross-Domain Structural Isomorphism ($\text{Iso}$)
 Breakthrough architectures frequently map invariant mathematical topologies from one domain onto an unrelated problem space (e.g., applying non-equilibrium thermodynamics to demographic economics, or percolation theory to network credit)[cite: 11]. Let $B$ represent the set of orthogonal domain-mapping clusters detected across document sections[cite: 11]:
 $$\text{Iso}(i) = \sum_{b \in B} w_b \cdot \Phi_b(i)$$
@@ -109,6 +111,12 @@ $$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\lef
 
 * $M_{\text{span}}(i)$ : Active development lifespan in months ($T_{\text{last}} - T_{\text{first}}$), rewarding sustained solitary iteration[cite: 11].
 * $P_{\text{dup}}(i) \in [0, 1]$ : N-gram/embedding overlap penalty against existing indexed web corpora to filter derivative summaries[cite: 11].
+
+This is the sole definition of $S_i$; the README states the same formula. Recomputing $S_i$ requires all five inputs: $G_{\text{topo}}(i)$, $\text{SRI}(i)$, $\text{Iso}(i)$, $M_{\text{span}}(i)$, and $P_{\text{dup}}(i)$.
+
+> **Worked check / reproducibility gap:** With the catalog example values $\text{SRI} = 3.42$, $\text{Iso} = 0.85$, and $M_{\text{span}} = 26.5$ months, and assuming $G_{\text{topo}} = 1$:
+> $$3.42 \times 0.85 \times \ln(1 + 26.5) = 3.42 \times 0.85 \times 3.314\ldots \approx 9.634$$
+> so $S_i \approx 9.634 \times (1 - P_{\text{dup}})$. The example's `ore_score: 0.874` would therefore imply $1 - P_{\text{dup}} \approx 0.0907$, i.e. $P_{\text{dup}} \approx 0.909$. Neither $G_{\text{topo}}$ nor $P_{\text{dup}}$ is recorded in the current Discovery Catalog schema, so the example value **cannot be reproduced from the recorded fields**, and no replacement value is asserted here. Recording both inputs in the schema (and resolving the SRI scale note in Section 4.1) is required before example `ore_score` values can be made verifiable.
 
 **Tier 1 vs. Tier 2 Calibration Boundary** :  
 In this public Tier 1 reference specification, all lexicon and topology weights are uniformly initialized to **$w_a = 1.0, w_e = 1.0, w_b = 1.0$**, and decay constant **$\gamma = 1.0$**[cite: 11]. Production feature weights $(w_a, w_b)$, dynamic LLM-mimicry counter-patch thresholds, and domain-switching profiles (`REAL` vs. `FICTION` axiom anchors) are maintained exclusively within `[Foundry Core / Proprietary Calibration]`[cite: 11].
