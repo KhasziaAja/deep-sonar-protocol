@@ -7,13 +7,15 @@
 
 This document outlines twelve open engineering, natural language processing, and distributed systems challenges (**Issue #01 – #12**) designed to extend the **DEEP-SONAR Protocol** across global codebases and preprint repositories[cite: 13].
 
+> **Validation gap (not yet an Issue):** Issues #01–#12 are extension/implementation tasks. None of them yet defines an evaluation protocol for the core discovery claim — a ground-truth definition of an "overlooked foundational architecture," a labeled benchmark (including AI-slop negatives), precision/recall or ranking metrics, a popularity-metric baseline, a temporal test (would the pipeline have surfaced the artifact before its stars grew?), or failure criteria. Until such a protocol exists and is run, the pipeline's effectiveness claims remain [Hypothesis] / [Needs empirical validation], SRI remains a keyword-density proxy [Defined as a formula], and Iso remains [Not implemented] (Issue #08). Adding that evaluation protocol is a maintainer decision; this note only records the gap.
+
 ---
 
 #### Layer A: Distributed Crawling & Ingestion Parsers
 
 ##### Issue #01: Distributed GitHub Search API Pagination Beyond the 1,000-Result Ceiling
 * **Problem** : Standard GitHub Search API queries cap results at 1,000 items per query, creating blind spots in high-volume historical timeframes[cite: 13].
-* **Objective** : Specify a deterministic time-slicing and byte-range partitioning algorithm (combined with public BigQuery dataset reconciliation) that guarantees zero-gap traversal of low-star (Stars < 5) repositories without triggering rate-limit bans[cite: 13].
+* **Objective** [Not implemented]: Specify a deterministic time-slicing and byte-range partitioning algorithm (combined with public BigQuery dataset reconciliation) intended to achieve zero-gap traversal of low-star (Stars < 5) repositories without triggering rate-limit bans[cite: 13]. Zero-gap coverage is the goal to be demonstrated, not a current guarantee.
 
 ##### Issue #02: Academic Preprint XML/LaTeX Structural Parser (GROBID / TeX Integration)
 * **Problem** : Preprint servers (e.g., arXiv, bioRxiv, Zenodo) store high-rigor drafts in raw LaTeX tarballs or JATS XML rather than Markdown[cite: 13].
@@ -47,7 +49,7 @@ This document outlines twelve open engineering, natural language processing, and
 * **Problem** : Accurate computation of the Skeptical Rigor Index ($\text{SRI}$) requires domain-neutral vocabularies representing failure modes, thermodynamic dissipation, and game-theoretic equilibrium[cite: 13].
 * **Objective** : Standardize open-source, peer-reviewed seed lexicons (Set $A$ and Noise Set $E$) across major engineering languages under the uniform Tier 1 reference weight ($w = 1.0$)[cite: 13].
 
-##### Issue #08: Topological Data Analysis (TDA) for Domain Isomorphism ($\text{Iso}$)
+##### Issue #08: Topological Data Analysis (TDA) for Domain Isomorphism ($\text{Iso}$) [Not implemented]
 * **Problem** : Keyword co-occurrence alone cannot distinguish superficial metaphor from genuine structural isomorphism between two disparate fields (e.g., percolation theory mapped onto credit networks)[cite: 13].
 * **Objective** : Formalize a persistent-homology or graph-edit-distance metric over extracted state-transition diagrams (`mermaid`, `dot`) to quantify structural equivalence across unrelated ontology branches[cite: 13].
 
