@@ -54,14 +54,18 @@ To balance computational overhead with filtering precision, the discovery engine
 ---
 
 #### 3. Core Mathematical Model (Tier 1 Reference Skeleton)
-The **Ore Score** $S_i$ for repository $i$ is formulated as the product of a topological validity gate, the Skeptical Rigor Index, and cross-domain Structural Isomorphism[cite: 9]:
+The **Ore Score** $S_i$ for repository $i$ is defined by the following single formula, identical to Section 4.3 of [docs/01_pipeline_math.en.md](./docs/01_pipeline_math.en.md)[cite: 9]:
 
-$$S_i = G_{\text{topo}}(i) \cdot \left( \sum_{a \in A} w_a \cdot \text{SRI}_a(i) \right) \cdot \left( \sum_{b \in B} w_b \cdot \text{Iso}_b(i) \right)$$
+$$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\left(1 + M_{\text{span}}(i)\right) \cdot (1 - P_{\text{dup}}(i))$$
 
 * $G_{\text{topo}}(i) \in \{0, 1\}$ : Binary validity gate enforcing Stage 1 commit continuity and Stage 2 forward-referential integrity[cite: 9].
-* $\text{SRI}_a(i)$ : Detection density of adversarial constraints, failure boundaries, and invariant definitions (Feature Set $A$)[cite: 9].
-* $\text{Iso}_b(i)$ : Structural isomorphism score mapped against foundational mathematical or control topologies across domains (Feature Set $B$)[cite: 9].
-* $w_a, w_b$ : Feature weighting coefficients[cite: 9]. **In this public Tier 1 Reference Specification, all reference weights are uniformly set to $w_a = 1.0$ and $w_b = 1.0$.** *(Note: This equation represents the core structural skeleton; see [docs/01_pipeline_math.en.md](./docs/01_pipeline_math.en.md) for the complete formulation including lifespan scaling and duplication decay[cite: 8, 9].)*
+* $\text{SRI}(i)$ : Skeptical Rigor Index, the aggregate detection density of adversarial constraints, failure boundaries, and invariant definitions, as defined in Section 4.1 of [docs/01_pipeline_math.en.md](./docs/01_pipeline_math.en.md)[cite: 9].
+* $\text{Iso}(i) = \sum_{b \in B} w_b \cdot \Phi_b(i)$ : Aggregate cross-domain Structural Isomorphism score over domain-mapping clusters $B$, as defined in Section 4.2 of [docs/01_pipeline_math.en.md](./docs/01_pipeline_math.en.md)[cite: 9].
+* $M_{\text{span}}(i)$ : Active development lifespan in months ($T_{\text{last}} - T_{\text{first}}$)[cite: 9].
+* $P_{\text{dup}}(i) \in [0, 1]$ : N-gram/embedding overlap penalty against existing indexed web corpora[cite: 9].
+* $w_a, w_b$ : Feature weighting coefficients inside $\text{SRI}(i)$ and $\text{Iso}(i)$[cite: 9]. **In this public Tier 1 Reference Specification, all reference weights are uniformly set to $w_a = 1.0$ and $w_b = 1.0$.**
+
+> **Reproducibility note:** Recomputing $S_i$ requires all five inputs above, including $G_{\text{topo}}(i)$ and $P_{\text{dup}}(i)$. The current Discovery Catalog schema does not record those two inputs, so `ore_score` cannot yet be recomputed from a catalog entry alone. See the worked check in Section 4.3 of [docs/01_pipeline_math.en.md](./docs/01_pipeline_math.en.md).
 
 ---
 
