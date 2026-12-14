@@ -98,6 +98,8 @@ $$G_{\text{topo}}(i) = \mathbb{I}\left( S_{\text{graph}}(i) > 0 \;\land\; \frac{
 堅牢なシステムアーキテクチャは、正常系の動作よりも破綻モード、敵対的参加者、熱力学的散逸、および資源枯渇への防御設計に多くの記述を割く[cite: 5]。総トークン数を $N$ 、 **制約・性悪説語彙クラスタ** を $A$ （例: `adversarial`, `byzantine`, `bottleneck`, `dissipation`, `invariant`, `fail-safe`, `zero-trust`, `敵対的`, `散逸`, `境界条件`）、 **情緒・規範ノイズ語彙クラスタ** を $E$ （例: `empathy`, `harmony`, `empower`, `mindfulness`, `思いやり`, `絆`, `意識改革`）とすると、 $\text{SRI}(i)$ は以下で定義される[cite: 5]。
 $$\text{SRI}(i) = \frac{\sum_{a \in A} w_a \cdot \text{Count}(a, i)}{N} \cdot \exp\left( -\gamma \cdot \frac{\sum_{e \in E} w_e \cdot \text{Count}(e, i)}{N} \right)$$
 
+> **尺度に関する注記（未決）:** 上式のとおり、$\text{SRI}(i)$ はトークン比率である。集合 $A$ の語彙を互いに重ならないトークン出現として数える場合、$\sum_{a \in A} \text{Count}(a, i) \le N$ であり、指数因子は最大で $1$ であるため、Tier 1 参照重みの下では $\text{SRI}(i) \le 1$ となる。したがって、カタログ例（[02_schema_protocol.ja.md](./02_schema_protocol.ja.md) 第1.2節）の `sri_score: 3.42` のような値は、別の尺度（例えば100トークンあたりの出現数、すなわち明示的な $\times 100$ 因子）が意図されていない限り、この定義と一致しない。その尺度の決定はここでは行わない。決定されるまでは、$1$ を超える例示 `sri_score` 値を上式の出力として読んではならない。
+
 ##### 4.2 異分野構造同型性 ( $\text{Iso}$ )
 非対称な技術突破は、ある領域の数学的・制御工学的トポロジーを、意味空間上で無相関な別領域へ1対1で写像することで生じる（例: 非平衡熱力学の人口動態・マクロ経済への適用、パーコレーション理論のネットワーク与信への適用）[cite: 5]。文書内のセクション間で検出される異分野ドメイン写像クラスタ集合を $B$ とすると、構造同型性スコアは以下で与えられる[cite: 5]。
 $$\text{Iso}(i) = \sum_{b \in B} w_b \cdot \Phi_b(i)$$
@@ -109,6 +111,12 @@ $$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\lef
 
 * $M_{\text{span}}(i)$ : 月単位の有効開発期間（ $T_{\text{last}} - T_{\text{first}}$ ）。孤立状態での長期継続反復を評価する[cite: 5]。
 * $P_{\text{dup}}(i) \in [0, 1]$ : 既存のインデックス済みWebコーパスとの N-gram / 埋め込み重複率に基づく減点係数（単なる要約・転載の排除）[cite: 5]。
+
+これが $S_i$ の唯一の定義であり、README にも同一の式を記載する。$S_i$ の再計算には、$G_{\text{topo}}(i)$、$\text{SRI}(i)$、$\text{Iso}(i)$、$M_{\text{span}}(i)$、$P_{\text{dup}}(i)$ の5入力すべてが必要である。
+
+> **検算例／再現性の欠落:** カタログ例の値 $\text{SRI} = 3.42$、$\text{Iso} = 0.85$、$M_{\text{span}} = 26.5$ か月を用い、$G_{\text{topo}} = 1$ と仮定すると、
+> $$3.42 \times 0.85 \times \ln(1 + 26.5) = 3.42 \times 0.85 \times 3.314\ldots \approx 9.634$$
+> となり、$S_i \approx 9.634 \times (1 - P_{\text{dup}})$ である。したがって例示の `ore_score: 0.874` は、$1 - P_{\text{dup}} \approx 0.0907$、すなわち $P_{\text{dup}} \approx 0.909$ を含意する。$G_{\text{topo}}$ も $P_{\text{dup}}$ も現行の Discovery Catalog スキーマには記録されていないため、この例示値は**記録されたフィールドからは再現できず**、ここでは代替値も主張しない。例示 `ore_score` 値を検証可能にするには、両入力をスキーマに記録すること（および第4.1節の SRI 尺度注記の決定）が必要である。
 
 **Tier 1 と Tier 2 のキャリブレーション境界** :  
 本公開仕様（Tier 1 Reference Spec）においては、すべての語彙・トポロジー重みは一律 **$w_a = 1.0, w_e = 1.0, w_b = 1.0$** 、減衰定数は **$\gamma = 1.0$** と定義される[cite: 5]。実運用における動的特徴量重み $(w_a, w_b)$ 、LLM擬態スパムに対するカウンターパッチ閾値、およびドメイン切替プロファイル（`REAL` 対 `FICTION` の公理アンカー切替）は、`[Foundry Core / Proprietary Calibration]` 内にのみ保持される[cite: 5]。

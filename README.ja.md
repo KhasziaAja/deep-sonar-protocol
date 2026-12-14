@@ -54,14 +54,18 @@ DEEP-SONAR は「人気度」をノイズとして棄却し、文書およびコ
 ---
 
 #### 3. 基本数理モデル（Tier 1 参照骨格）
-リポジトリ $i$ の **鉱脈純度スコア（Ore Score）** $S_i$ は、構造的健全性ゲート、性悪説的硬度指数、および異分野構造同型性の積として定義される[cite: 2]。
+リポジトリ $i$ の **鉱脈純度スコア（Ore Score）** $S_i$ は、[docs/01_pipeline_math.ja.md](./docs/01_pipeline_math.ja.md) 第4.3節と同一の、以下の単一の式で定義される[cite: 2]。
 
-$$S_i = G_{\text{topo}}(i) \cdot \left( \sum_{a \in A} w_a \cdot \text{SRI}_a(i) \right) \cdot \left( \sum_{b \in B} w_b \cdot \text{Iso}_b(i) \right)$$
+$$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\left(1 + M_{\text{span}}(i)\right) \cdot (1 - P_{\text{dup}}(i))$$
 
 * $G_{\text{topo}}(i) \in \{0, 1\}$ : Stage 1 および Stage 2（コミット継続性および前方参照性）の通過ゲート[cite: 2]。
-* $\text{SRI}_a(i)$ : 制約・破綻条件・エッジケース定義（集合 $A$ ）の検出密度[cite: 2]。
-* $\text{Iso}_b(i)$ : 異分野の基盤数理・制御トポロジー（集合 $B$ ）との構造同型性スコア[cite: 2]。
-* $w_a, w_b$ : 特徴量重み付け係数[cite: 2]。**本公開仕様（Tier 1 Reference Spec）においては、すべての参照重みを $w_a = 1.0, w_b = 1.0$ と定義する[cite: 2]。** *(※本式は基本骨格を示すものであり、開発期間スケーリングや重複減衰項を含む完全式については [docs/01_pipeline_math.ja.md](./docs/01_pipeline_math.ja.md) を参照のこと[cite: 4]。)*
+* $\text{SRI}(i)$ : 性悪説的硬度指数。[docs/01_pipeline_math.ja.md](./docs/01_pipeline_math.ja.md) 第4.1節で定義される、制約・破綻条件・エッジケース定義の集約検出密度[cite: 2]。
+* $\text{Iso}(i) = \sum_{b \in B} w_b \cdot \Phi_b(i)$ : [docs/01_pipeline_math.ja.md](./docs/01_pipeline_math.ja.md) 第4.2節で定義される、ドメイン写像クラスタ集合 $B$ に対する異分野構造同型性の集約スコア[cite: 2]。
+* $M_{\text{span}}(i)$ : 月単位の有効開発期間（$T_{\text{last}} - T_{\text{first}}$）[cite: 2]。
+* $P_{\text{dup}}(i) \in [0, 1]$ : 既存のインデックス済みWebコーパスとの N-gram / 埋め込み重複率に基づく減点係数[cite: 2]。
+* $w_a, w_b$ : $\text{SRI}(i)$ および $\text{Iso}(i)$ の内部で用いる特徴量重み付け係数[cite: 2]。**本公開仕様（Tier 1 Reference Spec）においては、すべての参照重みを $w_a = 1.0, w_b = 1.0$ と定義する[cite: 2]。**
+
+> **再現性に関する注記:** $S_i$ の再計算には、$G_{\text{topo}}(i)$ と $P_{\text{dup}}(i)$ を含む上記5入力すべてが必要である。現行の Discovery Catalog スキーマはこの2入力を記録していないため、カタログエントリだけから `ore_score` を再計算することは現時点ではできない。検算例は [docs/01_pipeline_math.ja.md](./docs/01_pipeline_math.ja.md) 第4.3節を参照のこと。
 
 ---
 
