@@ -2,7 +2,7 @@
 *[English Version (01_pipeline_math.en.md)](./01_pipeline_math.en.md)*
 
 **ドキュメントID** : DEEP-SONAR-01  
-**適用範囲** : Public Tier 1 仕様（MIT License）  
+**適用範囲** : Public 仕様（MIT License）  
 **設計補助** : AI-Assisted Structural Engineering  
 
 本書は、**DEEP-SONAR Protocol（深層構造探査・非対称技術発掘プロトコル）**における直列フィルタリング構造、規則ベースの除外条件、構文トポロジー監査、および参照スコアリング数式を定義するものである[cite: 5]。位置づけの注記：一部の基準は閾値や判定主体が未公開であり（第2.3〜2.4節）、Stage 2 ゲート閾値 $\theta_{\text{ref}}$ の値も未公開で（第3.3節）、Stage 3 の構造同型性項 Iso/$\Phi_b$ には計算可能な公開定義がない（第4.2節）。したがって現行記述のパイプラインは完全には決定論的でも計算可能でもなく[未実装]、発掘効果も実証されていない[要実証]。[../ISSUES.ja.md](../ISSUES.ja.md) Issue #04・#06・#07・#08参照。
@@ -88,7 +88,7 @@ $$S_{\text{graph}}(i) = \min\left(1.0,\; \frac{0.3 \cdot N_{\text{diagram}} + 0.
 3. 前方参照性整合ゲート $G_{\text{topo}}(i) \in \{0, 1\}$ を以下の指示関数で判定する[cite: 5]。
 $$G_{\text{topo}}(i) = \mathbb{I}\left( S_{\text{graph}}(i) > 0 \;\land\; \frac{1}{|\mathcal{T}_{\text{decl}}|} \sum_{\tau \in \mathcal{T}_{\text{decl}}} \mathbb{I}(f_{\text{arg}}(\tau) \ge 2) \ge \theta_{\text{ref}} \right)$$
 
-*(注: Public Tier 1 実装では $\theta_{\text{ref}}$ に静的な基準値を用いる。適応型閾値の動的調律は Tier 2 に格納される。)*[cite: 5]
+*(注: Public 実装では $\theta_{\text{ref}}$ に静的な基準値を用いる。適応型閾値の動的調律は Foundry Core に格納される。)*[cite: 5]
 
 ---
 
@@ -98,7 +98,7 @@ $$G_{\text{topo}}(i) = \mathbb{I}\left( S_{\text{graph}}(i) > 0 \;\land\; \frac{
 動機となる仮説は、堅牢なシステムアーキテクチャが正常系の動作よりも破綻モード、敵対的参加者、熱力学的散逸、および資源枯渇への防御設計に多くの記述を割く、というものである[cite: 5] [仮説]。以下で定義される SRI は語彙キーワード密度の代理指標であり[定義済み]、それ自体では実質的な制約設計とキーワード詰め込み（同じ語彙を多用するLLM生成文を含む）を区別できない。人手ラベルや人気指標ベースラインに対する精度・再現率の評価もまだ公開されていない[要実証]。語彙クラスタの標準化は未解決である（[../ISSUES.ja.md](../ISSUES.ja.md) Issue #07）。総トークン数を $N$ 、 **制約・性悪説語彙クラスタ** を $A$ （例: `adversarial`, `byzantine`, `bottleneck`, `dissipation`, `invariant`, `fail-safe`, `zero-trust`, `敵対的`, `散逸`, `境界条件`）、 **情緒・規範ノイズ語彙クラスタ** を $E$ （例: `empathy`, `harmony`, `empower`, `mindfulness`, `思いやり`, `絆`, `意識改革`）とすると、 $\text{SRI}(i)$ は以下で定義される[cite: 5]。
 $$\text{SRI}(i) = \frac{\sum_{a \in A} w_a \cdot \text{Count}(a, i)}{N} \cdot \exp\left( -\gamma \cdot \frac{\sum_{e \in E} w_e \cdot \text{Count}(e, i)}{N} \right)$$
 
-> **尺度に関する注記（未決）:** 上式のとおり、$\text{SRI}(i)$ はトークン比率である。集合 $A$ の語彙を互いに重ならないトークン出現として数える場合、$\sum_{a \in A} \text{Count}(a, i) \le N$ であり、指数因子は最大で $1$ であるため、Tier 1 参照重みの下では $\text{SRI}(i) \le 1$ となる。したがって、カタログ例（[02_schema_protocol.ja.md](./02_schema_protocol.ja.md) 第1.2節）の `sri_score: 3.42` のような値は、別の尺度（例えば100トークンあたりの出現数、すなわち明示的な $\times 100$ 因子）が意図されていない限り、この定義と一致しない。その尺度の決定はここでは行わない。決定されるまでは、$1$ を超える例示 `sri_score` 値を上式の出力として読んではならない。
+> **尺度に関する注記（未決）:** 上式のとおり、$\text{SRI}(i)$ はトークン比率である。集合 $A$ の語彙を互いに重ならないトークン出現として数える場合、$\sum_{a \in A} \text{Count}(a, i) \le N$ であり、指数因子は最大で $1$ であるため、Public 参照重みの下では $\text{SRI}(i) \le 1$ となる。したがって、カタログ例（[02_schema_protocol.ja.md](./02_schema_protocol.ja.md) 第1.2節）の `sri_score: 3.42` のような値は、別の尺度（例えば100トークンあたりの出現数、すなわち明示的な $\times 100$ 因子）が意図されていない限り、この定義と一致しない。その尺度の決定はここでは行わない。決定されるまでは、$1$ を超える例示 `sri_score` 値を上式の出力として読んではならない。
 
 ##### 4.2 異分野構造同型性 ( $\text{Iso}$ )
 動機となる仮説は、非対称な技術突破が、ある領域の数学的・制御工学的トポロジーを意味空間上で無相関な別領域へ写像することで生じる、というものである（例: 非平衡熱力学の人口動態・マクロ経済への適用、パーコレーション理論のネットワーク与信への適用）[cite: 5] [仮説]。文書内のセクション間で検出される異分野ドメイン写像クラスタ集合を $B$ とすると、構造同型性スコアは以下で与えられる[cite: 5]。ただし $B$ の作り方も下記の $\Phi_b(i)$ の計算方法も公開仕様では定義されていないため、Iso はまだ計算できない[未実装]。その定式化は [../ISSUES.ja.md](../ISSUES.ja.md) Issue #08 である。
@@ -118,5 +118,5 @@ $$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\lef
 > $$3.42 \times 0.85 \times \ln(1 + 26.5) = 3.42 \times 0.85 \times 3.314\ldots \approx 9.634$$
 > となり、$S_i \approx 9.634 \times (1 - P_{\text{dup}})$ である。したがって例示の `ore_score: 0.874` は、$1 - P_{\text{dup}} \approx 0.0907$、すなわち $P_{\text{dup}} \approx 0.909$ を含意する。$G_{\text{topo}}$ も $P_{\text{dup}}$ も現行の Discovery Catalog スキーマには記録されていないため、この例示値は**記録されたフィールドからは再現できず**、ここでは代替値も主張しない。例示 `ore_score` 値を検証可能にするには、両入力をスキーマに記録すること（および第4.1節の SRI 尺度注記の決定）が必要である。
 
-**Tier 1 と Tier 2 のキャリブレーション境界** :  
-本公開仕様（Tier 1 Reference Spec）においては、すべての語彙・トポロジー重みは一律 **$w_a = 1.0, w_e = 1.0, w_b = 1.0$** 、減衰定数は **$\gamma = 1.0$** と定義される[cite: 5]。実運用における動的特徴量重み $(w_a, w_b)$ 、LLM擬態スパムに対するカウンターパッチ閾値、およびドメイン切替プロファイル（`REAL` 対 `FICTION` の公理アンカー切替）は、`[Foundry Core / Proprietary Calibration]` 内にのみ保持される[cite: 5]。
+**Public と Foundry Core のキャリブレーション境界** :  
+本公開仕様（Public Reference Spec）においては、すべての語彙・トポロジー重みは一律 **$w_a = 1.0, w_e = 1.0, w_b = 1.0$** 、減衰定数は **$\gamma = 1.0$** と定義される[cite: 5]。実運用における動的特徴量重み $(w_a, w_b)$ 、LLM擬態スパムに対するカウンターパッチ閾値、およびドメイン切替プロファイル（`REAL` 対 `FICTION` の公理アンカー切替）は、`[Foundry Core / Proprietary Calibration]` 内にのみ保持される[cite: 5]。

@@ -1,7 +1,7 @@
 ### DEEP-SONAR Protocol
 *[English Version (README.md)](./README.md)*
 
-**ステータス** : RFC ドラフト v1.0（Public Tier 1 仕様）  
+**ステータス** : RFC ドラフト v1.0（Public 仕様）  
 **ライセンス** : MIT License  
 **設計補助** : AI-Assisted Structural Engineering  
 
@@ -56,7 +56,7 @@ DEEP-SONAR は「人気度」をノイズとして棄却し、文書およびコ
 
 ---
 
-#### 3. 基本数理モデル（Tier 1 参照骨格）
+#### 3. 基本数理モデル（Public 参照骨格）
 リポジトリ $i$ の **鉱脈純度スコア（Ore Score）** $S_i$ は、[docs/01_pipeline_math.ja.md](./docs/01_pipeline_math.ja.md) 第4.3節と同一の、以下の単一の式で数式として定義される[定義済み][cite: 2]。計算可能なスコアとしては、すべての入力（特に Iso/$\Phi_b$ と $P_{\text{dup}}$）に公開された操作的定義が与えられるまで[未実装]である。
 
 $$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\left(1 + M_{\text{span}}(i)\right) \cdot (1 - P_{\text{dup}}(i))$$
@@ -66,19 +66,19 @@ $$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\lef
 * $\text{Iso}(i) = \sum_{b \in B} w_b \cdot \Phi_b(i)$ : ドメイン写像クラスタ集合 $B$ に対する異分野構造同型性の集約スコアの提案（[docs/01_pipeline_math.ja.md](./docs/01_pipeline_math.ja.md) 第4.2節）[cite: 2] [仮説] [未実装]。$B$ の作り方も $\Phi_b(i)$ の計算方法も公開仕様では定義されていない。[ISSUES.ja.md](./ISSUES.ja.md) Issue #08参照。
 * $M_{\text{span}}(i)$ : 月単位の有効開発期間（$T_{\text{last}} - T_{\text{first}}$）[cite: 2]。
 * $P_{\text{dup}}(i) \in [0, 1]$ : 既存のインデックス済みWebコーパスとの N-gram / 埋め込み重複率に基づく減点係数[cite: 2]。
-* $w_a, w_b$ : $\text{SRI}(i)$ および $\text{Iso}(i)$ の内部で用いる特徴量重み付け係数[cite: 2]。**本公開仕様（Tier 1 Reference Spec）においては、すべての参照重みを $w_a = 1.0, w_b = 1.0$ と定義する[cite: 2]。**
+* $w_a, w_b$ : $\text{SRI}(i)$ および $\text{Iso}(i)$ の内部で用いる特徴量重み付け係数[cite: 2]。**本公開仕様（Public Reference Spec）においては、すべての参照重みを $w_a = 1.0, w_b = 1.0$ と定義する[cite: 2]。**
 
 > **再現性に関する注記:** $S_i$ の再計算には、$G_{\text{topo}}(i)$ と $P_{\text{dup}}(i)$ を含む上記5入力すべてが必要である。現行の Discovery Catalog スキーマはこの2入力を記録していないため、カタログエントリだけから `ore_score` を再計算することは現時点ではできない。検算例は [docs/01_pipeline_math.ja.md](./docs/01_pipeline_math.ja.md) 第4.3節を参照のこと。
 
 ---
 
-#### 4. 公開仕様と秘匿領域の境界（Tier 1 vs Tier 2）
+#### 4. 公開仕様と秘匿領域の境界（Public vs Foundry Core）
 検索アルゴリズムの逆算によるスコア偽装（SEOスパムおよびLLM擬態）を防止するため、本プロトコルは明確な二層分離構造を採用している[cite: 2]。
 
 | 区分 | ライセンス・公開状態 | 格納される仕様・コンポーネント |
 | :--- | :--- | :--- |
-| **Tier 1 (Public Spec)** | **公開 (MIT License)** | ・3段階パイプラインの設計思想および数理骨格（参照重み $w = 1.0$ ）[cite: 2]<br>・AIスロップ排除（前方参照性監査）および非社交的レビューの概念仕様[cite: 2]<br>・発掘カタログの標準JSONスキーマ[cite: 2] |
-| **Tier 2 (Core Engine)** | **非公開 (Proprietary)** | ・[Foundry Core / Proprietary Calibration] による動的特徴量重み $(w_a, w_b)$[cite: 2]<br>・LLM擬態スパムに対する適応型カウンターパッチ閾値[cite: 2]<br>・開発者グラフの芋づる式追跡（Active Sonar Ping）および最新鉱脈フィード[cite: 2] |
+| **Public ( Spec)** | **公開 (MIT License)** | ・3段階パイプラインの設計思想および数理骨格（参照重み $w = 1.0$ ）[cite: 2]<br>・AIスロップ排除（前方参照性監査）および非社交的レビューの概念仕様[cite: 2]<br>・発掘カタログの標準JSONスキーマ[cite: 2] |
+| **Foundry Core (Core Engine)** | **非公開 (Proprietary)** | ・[Foundry Core / Proprietary Calibration] による動的特徴量重み $(w_a, w_b)$[cite: 2]<br>・LLM擬態スパムに対する適応型カウンターパッチ閾値[cite: 2]<br>・開発者グラフの芋づる式追跡（Active Sonar Ping）および最新鉱脈フィード[cite: 2] |
 
 ---
 
@@ -86,11 +86,11 @@ $$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\lef
 * [docs/01_pipeline_math.ja.md](./docs/01_pipeline_math.ja.md): 3段階パイプラインの数理詳細、Commit Cliff除外式、前方参照性監査アルゴリズム[cite: 2]
 * [docs/02_schema_protocol.ja.md](./docs/02_schema_protocol.ja.md): 発掘カタログ標準JSONスキーマ、非社交的構造復元レビュー出力プロトコル[cite: 2]
 * [ISSUES.ja.md](./ISSUES.ja.md): 外部コミュニティ向けの未解決技術課題リスト（Issue #01〜#12）[cite: 2]
-* [SECURITY.ja.md](./SECURITY.ja.md): セキュリティポリシーおよび Tier 2（機関・R&D向け）アクセス規定[cite: 2]
+* [SECURITY.ja.md](./SECURITY.ja.md): セキュリティポリシーおよび Foundry Core（機関・R&D向け）アクセス規定[cite: 2]
 
 ---
 
 #### 6. 貢献および共同研究について
 分散クローラー設計、多言語における制約語彙クラスタ（集合 $A$ ）の構築、および学術プレプリント（XML/LaTeX）用パーサーの実装に関する Pull Request を歓迎する[cite: 2]。具体的な課題は [ISSUES.ja.md](./ISSUES.ja.md) を参照のこと[cite: 2]。
 
-高度な産業R&D探索、技術デューデリジェンス、およびリアルタイム鉱脈フィード（Tier 2 Core Engine）の機関利用については、[SECURITY.ja.md](./SECURITY.ja.md) に記載の検証済み連絡窓口より問い合わせること[cite: 2]。
+高度な産業R&D探索、技術デューデリジェンス、およびリアルタイム鉱脈フィード（Foundry Core Engine）の機関利用については、[SECURITY.ja.md](./SECURITY.ja.md) に記載の検証済み連絡窓口より問い合わせること[cite: 2]。

@@ -1,8 +1,11 @@
 ### 02. 発掘カタログ標準JSONスキーマと非社交的構造復元レビュー仕様
 *[English Version (02_schema_protocol.en.md)](./02_schema_protocol.en.md)*
 
+> **用語対応:** スキーマ識別子 `calibration_tier` および `TIER_1_REFERENCE` 等の列挙値は互換性のため維持し、`TIER_1_REFERENCE` は Foundry Core 校正に対する Public 参照校正（$w = 1.0$）を指す。「Tier」は経済的アクセス／ライセンス階層の専用語とする。
+
+
 **ドキュメントID** : DEEP-SONAR-02  
-**適用範囲** : Public Tier 1 仕様（MIT License）  
+**適用範囲** : Public 仕様（MIT License）  
 **設計補助** : AI-Assisted Structural Engineering  
 
 本書は、**DEEP-SONAR Protocol（深層構造探査・非対称技術発掘プロトコル）**によって候補として浮上した成果物の標準出力データ規格（**Discovery Catalog JSON**）[定義済み]および、孤立型システムアーキテクトへの接触時の摩擦を抑えることを意図した**非社交的構造復元レビュー（Non-Social Structural Review）**プロトコルを定義するものである[cite: 12] [仮説]。そのレビュー形式が実際に防御的反応を避けられるかは未検証である[要実証]（[../ISSUES.ja.md](../ISSUES.ja.md) Issue #12参照）。
@@ -99,8 +102,8 @@
 }
 ```
 
-##### 1.2 サニタイズ済み参照ペイロード例（Tier 1）
-以下は TIER_1_REFERENCE（ $w_a = 1.0, w_b = 1.0$ ）の下で生成されたサニタイズ済みカタログエントリの例である[cite: 12]。Tier 2 経由で配信される実運用フィードでは、独自キャリブレーション重みが適用され、時限的な公開遅延（エンバーゴ）が設定される[cite: 12]。
+##### 1.2 サニタイズ済み参照ペイロード例（Public）
+以下は TIER_1_REFERENCE（ $w_a = 1.0, w_b = 1.0$ ）の下で生成されたサニタイズ済みカタログエントリの例である[cite: 12]。Foundry Core 経由で配信される実運用フィードでは、独自キャリブレーション重みが適用され、時限的な公開遅延（エンバーゴ）が設定される[cite: 12]。
 ```json
 {
   "schema_version": "1.0.0",
@@ -176,4 +179,4 @@ Protocol Ref    : DEEP-SONAR-02 (Non-Social Review Spec)
 
 ##### 2.4 運用上の制約条件
 * **賞賛語・勧誘語の禁止** : 自動および半自動のレビュー出力において、「素晴らしい（impressive）」「革新的（revolutionary）」「事業機会（opportunity）」「投資（investment）」等の情緒的・商業的語彙の使用を禁止する[cite: 12]。
-* **公開カタログのエンバーゴ規定** : サイレント・アーキテクトを無秩序なスクレイピングから保護し、非対称探査の優位性を維持するため、公開される Tier 1 カタログのスナップショットではリアルタイムのリポジトリ識別子を伏せるか、[Foundry Core / Proprietary Calibration] が管理する遅延公開ウィンドウを適用する[cite: 12]。
+* **公開カタログのエンバーゴ規定** : サイレント・アーキテクトを無秩序なスクレイピングから保護し、非対称探査の優位性を維持するため、公開される Public カタログのスナップショットではリアルタイムのリポジトリ識別子を伏せるか、[Foundry Core / Proprietary Calibration] が管理する遅延公開ウィンドウを適用する[cite: 12]。

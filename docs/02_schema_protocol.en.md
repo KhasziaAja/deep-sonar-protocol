@@ -1,8 +1,11 @@
 ### 02. Standardized Discovery Catalog Schema & Non-Social Review Protocol
 *[日本語版 (02_schema_protocol.ja.md)](./02_schema_protocol.ja.md)*
 
+> **Terminology correspondence:** The schema identifier `calibration_tier` and enum values such as `TIER_1_REFERENCE` are kept unchanged for compatibility; `TIER_1_REFERENCE` denotes the Public reference calibration ($w = 1.0$), as opposed to Foundry Core calibration. "Tier" is reserved for economic access / license tiers.
+
+
 **Document ID** : DEEP-SONAR-02  
-**Scope** : Public Tier 1 Specification (MIT License)  
+**Scope** : Public Specification (MIT License)  
 **Engineering Note** : AI-Assisted Structural Engineering  
 
 This document defines the standardized output data schema (**Discovery Catalog JSON**) [Defined] for candidate artifacts surfaced by the **DEEP-SONAR Protocol**, along with the **Non-Social Structural Review** protocol intended to reduce friction when engaging isolated systems architects[cite: 8] [Hypothesis]. Whether the review format actually avoids defensive reactions is unvalidated [Needs empirical validation] (see [../ISSUES.en.md](../ISSUES.en.md) Issue #12).
@@ -99,8 +102,8 @@ To allow downstream R&D intelligence feeds, academic preprint indexers, and vent
 }
 ```
 
-##### 1.2 Sanitized Reference Payload Example (Tier 1)
-The following example demonstrates a sanitized catalog entry generated under `TIER_1_REFERENCE` ($w_a = 1.0, w_b = 1.0$)[cite: 8]. Production feeds distributed via Tier 2 utilize proprietary calibration weights and apply temporal embargo windows[cite: 8].
+##### 1.2 Sanitized Reference Payload Example (Public)
+The following example demonstrates a sanitized catalog entry generated under `TIER_1_REFERENCE` ($w_a = 1.0, w_b = 1.0$)[cite: 8]. Production feeds distributed via Foundry Core utilize proprietary calibration weights and apply temporal embargo windows[cite: 8].
 ```json
 {
   "schema_version": "1.0.0",
@@ -176,4 +179,4 @@ Protocol Ref    : DEEP-SONAR-02 (Non-Social Review Spec)
 
 ##### 2.4 Operational Constraints
 * **Zero Praise / Zero Solicitation** : Words such as *impressive*, *revolutionary*, *opportunity*, or *investment* are prohibited in automated or semi-automated review outputs[cite: 8].
-* **Public Catalog Embargo** : To protect silent architects from premature scraping and preserve asymmetric discovery value, public Tier 1 catalog snapshots omit real-time repository identifiers or enforce a delayed publication window governed by `[Foundry Core / Proprietary Calibration]`[cite: 8].
+* **Public Catalog Embargo** : To protect silent architects from premature scraping and preserve asymmetric discovery value, public Public catalog snapshots omit real-time repository identifiers or enforce a delayed publication window governed by `[Foundry Core / Proprietary Calibration]`[cite: 8].

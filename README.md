@@ -1,7 +1,7 @@
 ### DEEP-SONAR Protocol
 *[日本語版 (README.ja.md)](./README.ja.md)*
 
-**Status** : RFC Draft v1.0 (Public Tier 1 Specification)  
+**Status** : RFC Draft v1.0 (Public Specification)  
 **License** : MIT License  
 **Engineering Note** : AI-Assisted Structural Engineering  
 
@@ -56,7 +56,7 @@ To balance computational overhead against intended filtering precision (precisio
 
 ---
 
-#### 3. Core Mathematical Model (Tier 1 Reference Skeleton)
+#### 3. Core Mathematical Model (Public Reference Skeleton)
 The **Ore Score** $S_i$ for repository $i$ is defined as a formula [Defined] by the following single expression, identical to Section 4.3 of [docs/01_pipeline_math.en.md](./docs/01_pipeline_math.en.md)[cite: 9]. As a computable score it is [Not implemented] until every input — in particular Iso/$\Phi_b$ and $P_{\text{dup}}$ — has a public operational definition:
 
 $$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\left(1 + M_{\text{span}}(i)\right) \cdot (1 - P_{\text{dup}}(i))$$
@@ -66,19 +66,19 @@ $$S_i = G_{\text{topo}}(i) \cdot \text{SRI}(i) \cdot \text{Iso}(i) \cdot \ln\lef
 * $\text{Iso}(i) = \sum_{b \in B} w_b \cdot \Phi_b(i)$ : Proposed aggregate cross-domain Structural Isomorphism score over domain-mapping clusters $B$ (Section 4.2 of [docs/01_pipeline_math.en.md](./docs/01_pipeline_math.en.md))[cite: 9] [Hypothesis] [Not implemented]. Neither the construction of $B$ nor a computation for $\Phi_b(i)$ is defined in the public specification; see [ISSUES.en.md](./ISSUES.en.md) Issue #08.
 * $M_{\text{span}}(i)$ : Active development lifespan in months ($T_{\text{last}} - T_{\text{first}}$)[cite: 9].
 * $P_{\text{dup}}(i) \in [0, 1]$ : N-gram/embedding overlap penalty against existing indexed web corpora[cite: 9].
-* $w_a, w_b$ : Feature weighting coefficients inside $\text{SRI}(i)$ and $\text{Iso}(i)$[cite: 9]. **In this public Tier 1 Reference Specification, all reference weights are uniformly set to $w_a = 1.0$ and $w_b = 1.0$.**
+* $w_a, w_b$ : Feature weighting coefficients inside $\text{SRI}(i)$ and $\text{Iso}(i)$[cite: 9]. **In this public Reference Specification, all reference weights are uniformly set to $w_a = 1.0$ and $w_b = 1.0$.**
 
 > **Reproducibility note:** Recomputing $S_i$ requires all five inputs above, including $G_{\text{topo}}(i)$ and $P_{\text{dup}}(i)$. The current Discovery Catalog schema does not record those two inputs, so `ore_score` cannot yet be recomputed from a catalog entry alone. See the worked check in Section 4.3 of [docs/01_pipeline_math.en.md](./docs/01_pipeline_math.en.md).
 
 ---
 
-#### 4. Public vs. Proprietary Boundary (Tier 1 vs. Tier 2)
-To prevent adversarial reverse-engineering, SEO gaming, and synthetic score spoofing, the protocol enforces a strict two-tier separation[cite: 9]:
+#### 4. Public vs. Proprietary Boundary (Public vs. Foundry Core)
+To prevent adversarial reverse-engineering, SEO gaming, and synthetic score spoofing, the protocol enforces a strict Public / Foundry Core separation[cite: 9]:
 
-| Tier | Licensing & Visibility | Included Specifications & Components |
+| Layer | Licensing & Visibility | Included Specifications & Components |
 | :--- | :--- | :--- |
-| **Tier 1 (Public Spec)** | **Public (MIT License)** | ・3-stage pipeline architecture and reference math skeleton ($w = 1.0$)<br>・Anti-AI Slop forward-reference audit and Non-Social Review specifications<br>・Standardized Discovery Catalog JSON schema[cite: 9] |
-| **Tier 2 (Core Engine)** | **Private (Proprietary)** | ・Dynamic feature weights $(w_a, w_b)$ via [Foundry Core / Proprietary Calibration]<br>・Adaptive counter-patch thresholds against LLM-mimicry spam<br>・Active Sonar Ping (developer graph tracing) and real-time discovery feeds[cite: 9] |
+| **Public ( Spec)** | **Public (MIT License)** | ・3-stage pipeline architecture and reference math skeleton ($w = 1.0$)<br>・Anti-AI Slop forward-reference audit and Non-Social Review specifications<br>・Standardized Discovery Catalog JSON schema[cite: 9] |
+| **Foundry Core (Core Engine)** | **Private (Proprietary)** | ・Dynamic feature weights $(w_a, w_b)$ via [Foundry Core / Proprietary Calibration]<br>・Adaptive counter-patch thresholds against LLM-mimicry spam<br>・Active Sonar Ping (developer graph tracing) and real-time discovery feeds[cite: 9] |
 
 ---
 
@@ -86,11 +86,11 @@ To prevent adversarial reverse-engineering, SEO gaming, and synthetic score spoo
 * [docs/01_pipeline_math.en.md](./docs/01_pipeline_math.en.md): Mathematical formulation of Stages 1–3, Commit Cliff exclusion, and forward-reference auditing[cite: 9].
 * [docs/02_schema_protocol.en.md](./docs/02_schema_protocol.en.md): Standardized Discovery Catalog JSON schema and Non-Social Structural Review output format[cite: 9].
 * [ISSUES.en.md](./ISSUES.en.md): Open engineering challenges for external contributors (Issues #01–#12)[cite: 9].
-* [SECURITY.en.md](./SECURITY.en.md): Security policy and institutional access guidelines for Tier 2 capabilities[cite: 9].
+* [SECURITY.en.md](./SECURITY.en.md): Security policy and institutional access guidelines for Foundry Core capabilities[cite: 9].
 
 ---
 
 #### 6. Contributing and Institutional Access
 Pull requests are welcomed for distributed crawler architectures, multilingual constraint-lexicon clusters (Set $A$), and academic preprint XML/LaTeX parsers[cite: 9]. See [ISSUES.en.md](./ISSUES.en.md) for active tasks[cite: 9].
 
-For institutional R&D intelligence, technical due diligence, and real-time discovery feeds (Tier 2 Core Engine), refer to the verified contact channels in [SECURITY.en.md](./SECURITY.en.md)[cite: 9].
+For institutional R&D intelligence, technical due diligence, and real-time discovery feeds (Foundry Core Engine), refer to the verified contact channels in [SECURITY.en.md](./SECURITY.en.md)[cite: 9].
