@@ -1,11 +1,11 @@
 ### Contributing to DEEP-SONAR Protocol
 
-Thank you for your interest in contributing to the **DEEP-SONAR Protocol** (Public Tier 1 Reference Specification). This document outlines the scope of accepted contributions, boundary rules, and submission standards.
+Thank you for your interest in contributing to the **DEEP-SONAR Protocol** (Public Reference Specification). This document outlines the scope of accepted contributions, boundary rules, and submission standards.
 
 ---
 
-#### 1. Scope of Contributions (Tier 1 Boundary)
-To maintain the integrity of asymmetric discovery and prevent adversarial score spoofing, this repository strictly governs the **Public Tier 1 Reference Specification** (`w = 1.0`).
+#### 1. Scope of Contributions (Public Boundary)
+To maintain the integrity of asymmetric discovery and prevent adversarial score spoofing, this repository strictly governs the **Public Reference Specification** (`w = 1.0`).
 
 ##### Welcomed Contributions
 We actively welcome Pull Requests and RFC proposals targeting the open engineering challenges defined in [ISSUES.en.md](./ISSUES.en.md) / [ISSUES.ja.md](./ISSUES.ja.md), including:
@@ -15,7 +15,7 @@ We actively welcome Pull Requests and RFC proposals targeting the open engineeri
 * **Verification & Non-Social Protocol**: Cryptographic timestamp attestation wrappers, offline zero-knowledge self-audit CLIs, and culturally calibrated Non-Social Review templates (Issues #10–#12).
 
 ##### Out-of-Scope Submissions
-* **Proprietary Calibration & Weight Tuning**: Do not submit pull requests proposing tuned feature weight matrices ($w_a, w_b$), adaptive LLM counter-patch thresholds, or real-time discovery feeds. Those components belong exclusively to Tier 2 (`[Foundry Core / Proprietary Calibration]`).
+* **Proprietary Calibration & Weight Tuning**: Do not submit pull requests proposing tuned feature weight matrices ($w_a, w_b$), adaptive LLM counter-patch thresholds, or real-time discovery feeds. Those components belong exclusively to Foundry Core (`[Foundry Core / Proprietary Calibration]`).
 * **Unredacted Live Artifacts**: Never include unredacted repository identifiers (`artifact_id`) or personal metadata of isolated architects in test suites or benchmark fixtures. Use sanitized synthetic payloads conforming to [schemas/discovery-catalog-v1.0.json](./schemas/discovery-catalog-v1.0.json).
 
 ---

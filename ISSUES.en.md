@@ -2,7 +2,7 @@
 *[日本語版 (ISSUES.ja.md)](./ISSUES.ja.md)*
 
 **Document ID** : DEEP-SONAR-ISSUES  
-**Scope** : Public Tier 1 Specification (MIT License)  
+**Scope** : Public Specification (MIT License)  
 **Contribution Policy** : Pull requests addressing formal proofs, parsers, or benchmark suites are welcomed. Do not submit proprietary weight-tuning heuristics.  
 
 This document outlines twelve open engineering, natural language processing, and distributed systems challenges (**Issue #01 – #12**) designed to extend the **DEEP-SONAR Protocol** across global codebases and preprint repositories[cite: 13].
@@ -34,7 +34,7 @@ This document outlines twelve open engineering, natural language processing, and
 * **Objective** : Extend the Stage 2 Term Dependency Graph (`G_topo`) to track symbol bindings across Markdown, LaTeX, and source code ASTs (via Tree-sitter) within the same repository[cite: 13].
 
 ##### Issue #05: Multilingual Definition & Invariant Regex Expansion
-* **Problem** : Current Tier 1 regex patterns primarily cover English and Japanese formal declarations[cite: 13].
+* **Problem** : Current Public regex patterns primarily cover English and Japanese formal declarations[cite: 13].
 * **Objective** : Contribute high-precision syntactic boundary patterns for German, Russian, French, and Mandarin technical prose without increasing false-positive rates on conversational text[cite: 13].
 
 ##### Issue #06: Semantic Perplexity & Coherence Drift Detector (Delusion / Noise Pruning)
@@ -47,7 +47,7 @@ This document outlines twelve open engineering, natural language processing, and
 
 ##### Issue #07: Multilingual Adversarial & Constraint Lexicon Clusters (Set $A$)
 * **Problem** : Accurate computation of the Skeptical Rigor Index ($\text{SRI}$) requires domain-neutral vocabularies representing failure modes, thermodynamic dissipation, and game-theoretic equilibrium[cite: 13].
-* **Objective** : Standardize open-source, peer-reviewed seed lexicons (Set $A$ and Noise Set $E$) across major engineering languages under the uniform Tier 1 reference weight ($w = 1.0$)[cite: 13].
+* **Objective** : Standardize open-source, peer-reviewed seed lexicons (Set $A$ and Noise Set $E$) across major engineering languages under the uniform Public reference weight ($w = 1.0$)[cite: 13].
 
 ##### Issue #08: Topological Data Analysis (TDA) for Domain Isomorphism ($\text{Iso}$) [Not implemented]
 * **Problem** : Keyword co-occurrence alone cannot distinguish superficial metaphor from genuine structural isomorphism between two disparate fields (e.g., percolation theory mapped onto credit networks)[cite: 13].
@@ -63,11 +63,11 @@ This document outlines twelve open engineering, natural language processing, and
 
 ##### Issue #10: Cryptographic Attestation of Discovery Timestamp (Prior Art Proof)
 * **Problem** : When an isolated architect's repository is discovered, establishing an immutable, third-party verifiable timestamp of the artifact's state protects the author against subsequent IP appropriation[cite: 13].
-* **Objective** : Specify a lightweight Merkle-root anchoring wrapper allowing Tier 1 indexers to commit artifact hashes to public timestamping oracles without exposing repository contents[cite: 13].
+* **Objective** : Specify a lightweight Merkle-root anchoring wrapper allowing Public indexers to commit artifact hashes to public timestamping oracles without exposing repository contents[cite: 13].
 
 ##### Issue #11: Zero-Knowledge Self-Audit CLI for Stealth Architects
-* **Problem** : Authors developing sensitive architectures in private repositories may wish to verify their artifact's structural rigor (`G_topo` and Tier 1 `SRI`) locally without uploading source code to external servers[cite: 13].
-* **Objective** : Build an offline, single-binary CLI tool (`deep-sonar-audit`) that runs the Tier 1 pipeline locally and optionally emits a zero-knowledge proof of score threshold attainment[cite: 13].
+* **Problem** : Authors developing sensitive architectures in private repositories may wish to verify their artifact's structural rigor (`G_topo` and Public `SRI`) locally without uploading source code to external servers[cite: 13].
+* **Objective** : Build an offline, single-binary CLI tool (`deep-sonar-audit`) that runs the Public pipeline locally and optionally emits a zero-knowledge proof of score threshold attainment[cite: 13].
 
 ##### Issue #12: Multilingual Templates for Non-Social Structural Reviews
 * **Problem** : Automated structural reconstruction reports (`DEEP-SONAR-02`) require strict linguistic neutrality to avoid triggering defensive deletion by isolated authors[cite: 13].
