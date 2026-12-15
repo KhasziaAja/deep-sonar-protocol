@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://deep-sonar.org/schemas/discovery-catalog-v1.0.json",
   "title": "DEEP-SONAR Discovery Catalog Entry",
-  "description": "Standardized output schema for artifacts extracted by the DEEP-SONAR Protocol (Tier 1 Reference Specification).",
+  "description": "Standardized output schema for artifacts extracted by the DEEP-SONAR Protocol (Public Reference Specification).",
   "type": "object",
   "required": [
     "schema_version",
