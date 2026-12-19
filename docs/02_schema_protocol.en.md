@@ -147,13 +147,13 @@ The following example demonstrates a sanitized catalog entry generated under `TI
 #### 2. Non-Social Structural Review Protocol
 
 ##### 2.1 The Contact Bottleneck (Adversarial Social Rejection)
-Empirical observation of high-SRI repositories reveals a consistent behavioral profile: authors operating at low visibility (`Stars <= 5`) with multi-year commit spans frequently exhibit strong aversion to commercial outreach, social networking, and unsolicited praise[cite: 8]. Conventional venture or recruiting outreach ("We loved your repo, let's hop on a call") triggers defensive deletion of the repository[cite: 8].
+[Hypothesis] It is hypothesized — without a cited empirical source, sample, or measurement in this specification — that some authors of high-SRI, low-visibility repositories (`Stars <= 5`) with multi-year commit spans may react negatively to commercial outreach, social networking, and unsolicited praise, in some cases possibly by deleting the repository. This behavioral profile is an unverified assumption motivating the contact format below, not an established empirical finding.
 
 ##### 2.2 Deserialization as Validation
-Isolated architects do not seek emotional validation or financial valuation; they seek **high-resolution structural deserialization**—objective confirmation that an external observer has accurately reconstructed the formal state machine, boundary constraints, and adversarial assumptions encoded in their work[cite: 8].
+[Hypothesis] The protocol assumes, without empirical validation, that such authors may value **high-resolution structural deserialization**—objective confirmation that an external observer has accurately reconstructed the formal state machine, boundary constraints, and adversarial assumptions encoded in their work—over emotional validation or financial valuation. Individual preferences vary and must not be presumed.
 
 ##### 2.3 Mandatory Review Output Specification
-When initiating contact (via repository Issue, Pull Request, or cryptographic mail), systems implementing the DEEP-SONAR Protocol must strip all commercial, evaluative, or social framing and emit strictly a **4-Part Structural Reconstruction Report**[cite: 8]:
+When initiating contact (via repository Issue, Pull Request, or cryptographic mail), systems implementing the DEEP-SONAR Protocol should strip commercial, evaluative, or social framing and emit a **4-Part Structural Reconstruction Report**, subject to the consent, frequency, and stop conditions in Section 2.4:
 ```text
 ======================================================================
 [DEEP-SONAR STRUCTURAL RECONSTRUCTION REPORT]
@@ -179,4 +179,5 @@ Protocol Ref    : DEEP-SONAR-02 (Non-Social Review Spec)
 
 ##### 2.4 Operational Constraints
 * **Zero Praise / Zero Solicitation** : Words such as *impressive*, *revolutionary*, *opportunity*, or *investment* are prohibited in automated or semi-automated review outputs[cite: 8].
+* **Consent, frequency, and stop conditions** : Contact only through channels the author has made public for that purpose; at most one unsolicited initial contact per author/repository; no follow-up without a reply; stop immediately and permanently on any refusal, opt-out, block, or deletion signal; never circumvent rate limits, blocks, or platform rules. These are operational rules for implementers, not claims about author behavior.
 * **Public Catalog Embargo** : To protect silent architects from premature scraping and preserve asymmetric discovery value, public Public catalog snapshots omit real-time repository identifiers or enforce a delayed publication window governed by `[Foundry Core / Proprietary Calibration]`[cite: 8].
