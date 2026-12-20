@@ -19,7 +19,7 @@ To allow downstream R&D intelligence feeds, academic preprint indexers, and vent
 ```json
 {
   "$schema": "[https://json-schema.org/draft/2020-12/schema](https://json-schema.org/draft/2020-12/schema)",
-  "$id": "[https://deep-sonar.org/schemas/discovery-catalog-v1.0.json](https://deep-sonar.org/schemas/discovery-catalog-v1.0.json)",
+  "$id": "[https://deep-sonar.org/schemas/discovery-catalog-v1.1.json](https://deep-sonar.org/schemas/discovery-catalog-v1.1.json)",
   "title": "DEEP-SONAR Discovery Catalog Entry",
   "type": "object",
   "required": [
@@ -32,12 +32,14 @@ To allow downstream R&D intelligence feeds, academic preprint indexers, and vent
     "metrics",
     "declared_ontologies",
     "domain_intersection",
-    "structural_hypothesis"
+    "structural_hypothesis",
+    "scoring_binding",
+    "component_scores"
   ],
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "artifact_id": {
       "type": "string",
@@ -94,6 +96,31 @@ To allow downstream R&D intelligence feeds, academic preprint indexers, and vent
       "type": "array",
       "items": { "type": "string" }
     },
+    "scoring_binding": {
+      "type": "object",
+      "description": "Scoring binding (batch 4 (A)). Binds this entry to the exact vocabulary, scorer code, and corpus snapshot behind the score. threshold_disclosure records the undecided choice: published thresholds with component disclosure make ranking [Publicly reproducible]; bound-but-non-public thresholds grade ranking [Bound but non-public] and third parties cannot reproduce the ranking.",
+      "required": ["vocabulary_version", "vocabulary_hash", "scorer_code_version", "scorer_code_hash", "corpus_snapshot_hash", "threshold_disclosure"],
+      "additionalProperties": false,
+      "properties": {
+        "vocabulary_version": { "type": "string", "minLength": 1 },
+        "vocabulary_hash": { "type": "string", "minLength": 1 },
+        "scorer_code_version": { "type": "string", "minLength": 1 },
+        "scorer_code_hash": { "type": "string", "minLength": 1 },
+        "corpus_snapshot_hash": { "type": "string", "minLength": 1 },
+        "threshold_disclosure": { "type": "string", "enum": ["published", "bound_non_public"] },
+        "calibration_binding": { "type": "object", "description": "Required when threshold_disclosure is bound_non_public: the batch 4 (A) calibration_binding envelope (canonical policy in the profile repository; salted commitment, bare hashes of low-entropy values prohibited)." }
+      }
+    },
+    "component_scores": {
+      "type": "object",
+      "description": "Component score disclosure (SRI / isomorphism / G) so the aggregate can be recomputed from disclosed components under the bound scorer version.",
+      "required": ["sri", "isomorphism", "g"],
+      "properties": {
+        "sri": { "type": "number", "minimum": 0.0 },
+        "isomorphism": { "type": "number", "minimum": 0.0 },
+        "g": { "type": "number" }
+      }
+    },
     "structural_hypothesis": {
       "type": "string",
       "description": "Objective, non-promotional synthesis of the artifact's underlying mathematical or control topology."
@@ -106,7 +133,7 @@ To allow downstream R&D intelligence feeds, academic preprint indexers, and vent
 The following example demonstrates a sanitized catalog entry generated under `TIER_1_REFERENCE` ($w_a = 1.0, w_b = 1.0$)[cite: 8]. Production feeds distributed via Foundry Core utilize proprietary calibration weights and apply temporal embargo windows[cite: 8].
 ```json
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "artifact_id": "silent-architect/thermo-demographic-ledger",
   "source_platform": "git_repository",
   "detected_at": "2026-11-11T16:07:00Z",
@@ -136,11 +163,24 @@ The following example demonstrates a sanitized catalog entry generated under `TI
     "mermaid",
     "latex"
   ],
+  "scoring_binding": {
+    "vocabulary_version": "vocab-example-v1",
+    "vocabulary_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "scorer_code_version": "scorer-example-v1",
+    "scorer_code_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "corpus_snapshot_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "threshold_disclosure": "published"
+  },
+  "component_scores": { "sri": 3.42, "isomorphism": 0.85, "g": 1.0 },
   "structural_hypothesis": "Formulates demographic contraction as thermodynamic entropy dissipation and communication impedance mismatch within a closed institutional network."
 }
 ```
 
 > **Example values are not reproducible as recorded:** `ore_score: 0.874` cannot be recomputed from the fields above. Under the Ore Score formula in [01_pipeline_math.en.md](./01_pipeline_math.en.md) Section 4.3, $3.42 \times 0.85 \times \ln(1 + 26.5) \approx 9.634$, so $0.874$ would imply $P_{\text{dup}} \approx 0.909$ assuming $G_{\text{topo}} = 1$; neither $G_{\text{topo}}$ nor $P_{\text{dup}}$ is a field in this schema, and `sri_score: 3.42` also exceeds the token-fraction scale defined in Section 4.1 of that document. Treat this payload (and the identical values in `examples/sample_catalog_entry.json`) as a shape illustration only, not as a verified score computation, until the schema records the missing inputs and the SRI scale is decided.
+
+##### 1.3 Scoring Binding & Threshold Disclosure (batch 4 (A)) [Defined format] [Not implemented registry]
+
+Schema v1.1 requires `scoring_binding` (vocabulary version + hash, scorer code version + hash, corpus snapshot hash) and `component_scores` (SRI / isomorphism / G disclosure) on every catalog entry, so a score is bound to the exact scorer and corpus that produced it. Whether gate thresholds are published is **not decided here**; `threshold_disclosure` records the choice per entry, with these consequences: `published` (consistent with the public-layer reference weights of 1.0) makes ranking recomputable — [Publicly reproducible] once the isomorphism computation is defined; `bound_non_public` requires a `calibration_binding` envelope and grades ranking [Bound but non-public], meaning third parties cannot reproduce the ranking and presentations MUST say so. Legacy v1.0 entries carry no binding; their scoring identity is [Unverified].
 
 ---
 
