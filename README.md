@@ -9,6 +9,10 @@ The **DEEP-SONAR Protocol** is an asymmetric technical discovery specification i
 
 > **Claim maturity tags used in this repository:** [Defined] = a definition or formula stated in the public specification; [Hypothesis] = a proposed mechanism or interpretation; [Not implemented] = no computable public implementation/definition yet; [Needs empirical validation] = a self-reported or proposed empirical claim that has not yet been independently verified from the public materials. Tags qualify the status of a claim; they do not change any numeric value.
 
+> **Core hypothesis [Hypothesis]:** Popularity metrics are not a proxy for quality; rather, they render buried foundational architectures invisible. Discarding popularity as noise and measuring instead the density of constraint and failure-boundary descriptions, and whether coined terms actually function downstream, can separate padded documents from the genuine article.
+>
+> **Falsified if:** top-scoring results lead to implementation or adoption no more often than top results by popularity metrics, or scores can be earned cheaply by padding descriptions.
+
 
 ---
 
